@@ -1,73 +1,73 @@
 # QR Code Generator (Rust)
 
-Rust로 작성된 고성능 CLI 기반 QR 코드 생성 프로그램입니다. URL이나 텍스트를 입력받아 터미널에 아름다운 ASCII/Unicode QR 코드로 렌더링하고 PNG 또는 SVG 파일 형태로 저장할 수 있습니다.
+A high-performance CLI-based QR code generator written in Rust. It takes a URL or text input, renders it as a beautiful ASCII/Unicode QR code directly in the terminal, and allows saving it as a PNG or SVG file.
 
-## 🚀 주요 기능 (Features)
+## 🚀 Features
 
-- **터미널 QR 렌더링**: 터미널 콘솔에 유니코드(Dense1x2) 아트 QR 코드를 직접 출력하여 즉각 확인 가능.
-- **다양한 포맷 지원**: PNG 및 SVG 이미지 확장자를 자동 감지하여 해당 포맷으로 저장.
-- **오류 정정 수준 (ECC Level) 옵션**: Low (`L`), Medium (`M`), Quartile (`Q`), High (`H`) 지원.
-- **인터랙티브 모드**: CLI 인자 없이 실행 시 사용자에게 대화형으로 URL/텍스트를 입력받음.
-- **크기 지정 지원**: 원하는 이미지 최소 해상도(px) 설정 가능.
+- **Terminal QR Rendering**: Outputs Unicode (Dense1x2) art QR codes directly in the terminal console for immediate inspection.
+- **Multiple Format Support**: Automatically detects PNG and SVG extensions to save the QR code in the corresponding format.
+- **Error Correction Level (ECC) Options**: Supports Low (`L`), Medium (`M`), Quartile (`Q`), and High (`H`).
+- **Interactive Mode**: Prompts the user interactively for a URL/text input if run without any CLI arguments.
+- **Custom Sizing**: Allows configuring the minimum image resolution (in pixels).
 
-## 📦 설치 및 빌드 (Build & Install)
+## 📦 Build & Install
 
-### 사전 요구 사항
-- [Rust & Cargo](https://www.rust-lang.org/) (1.75 이상 권장)
+### Prerequisites
+- [Rust & Cargo](https://www.rust-lang.org/) (1.75 or higher recommended)
 
-### 프로젝트 빌드
+### Build the Project
 ```bash
 git clone https://github.com/canejune/qrcode_gen.git
 cd qrcode_gen
 cargo build --release
 ```
 
-빌드된 실행 파일은 `target/release/qrcode_gen` 경로에 생성됩니다.
+The compiled binary will be generated under the `target/release/qrcode_gen` path.
 
-## 🛠️ 사용 방법 (Usage)
+## 🛠️ Usage
 
-### 기본 사용법 (URL을 전달하여 QR 생성)
+### Basic Usage (Generate QR code by passing a URL)
 ```bash
 cargo run -- "https://github.com/canejune"
 ```
 
-### 파일명 및 저장 위치 지정 (`-o`, `--output`)
+### Specifying Output File Name & Destination (`-o`, `--output`)
 ```bash
-# PNG로 저장
+# Save as PNG
 cargo run -- "https://github.com/canejune" -o my_qr.png
 
-# SVG로 저장
+# Save as SVG
 cargo run -- "https://github.com/canejune" -o my_qr.svg
 ```
 
-### 이미지 크기 조정 (`-s`, `--size`)
+### Customizing Image Size (`-s`, `--size`)
 ```bash
 cargo run -- "https://github.com/canejune" -o qr_large.png -s 600
 ```
 
-### 에러 정정 수준 변경 (`-e`, `--ecc`)
+### Changing Error Correction Level (`-e`, `--ecc`)
 ```bash
 cargo run -- "https://github.com/canejune" -e H
 ```
 
-### 터미널 출력 비활성화 (`-q`, `--quiet`)
+### Disabling Terminal Output (`-q`, `--quiet`)
 ```bash
 cargo run -- "https://github.com/canejune" -q -o quiet_qr.png
 ```
 
-### 대화형 입력 (인자 없이 실행)
+### Interactive Mode (Run without arguments)
 ```bash
 cargo run
 # Enter URL or text to encode into QR code: https://github.com/canejune
 ```
 
-## 🧪 테스트 (Tests)
+## 🧪 Tests
 
-유닛 테스트를 실행하려면 다음 명령어를 사용하세요:
+To run the unit tests, use the following command:
 ```bash
 cargo test
 ```
 
-## 📄 라이선스 (License)
+## 📄 License
 
 MIT License
